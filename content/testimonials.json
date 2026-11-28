@@ -1,0 +1,28 @@
+{
+  "testimonials": [
+    {
+      "quote": "Mussa has an extraordinary ability to put people at ease. The images he delivered for our field programme told our story with dignity and honesty, and they transformed our fundraising campaign.",
+      "name": "Full Name",
+      "role": "Communications Director",
+      "org": "Organisation Name"
+    },
+    {
+      "quote": "From storyboarding to final edits, Mussa was a true partner. He understood our mission immediately and captured moments we could never have planned for.",
+      "name": "Full Name",
+      "role": "Programme Manager",
+      "org": "Organisation Name"
+    },
+    {
+      "quote": "Reliable, respectful and deeply talented. Our donors still talk about the photographs from Mussa's assignment with us. We would not hesitate to work with him again.",
+      "name": "Full Name",
+      "role": "Country Director",
+      "org": "Organisation Name"
+    },
+    {
+      "quote": "Watching Mussa teach young people photography is inspiring. He gives them more than a skill; he gives them a voice and the confidence to share their own stories.",
+      "name": "Full Name",
+      "role": "Workshop Coordinator",
+      "org": "Organisation Name"
+    }
+  ]
+}

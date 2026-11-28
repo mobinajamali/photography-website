@@ -1,0 +1,67 @@
+{
+  "partners": [
+    {
+      "name": "UNICEF",
+      "logo": "/images/logos/unicef.svg"
+    },
+    {
+      "name": "World Food Programme",
+      "logo": "/images/logos/wfp.svg"
+    },
+    {
+      "name": "World Health Organization",
+      "logo": "/images/logos/who.svg"
+    },
+    {
+      "name": "Concern Worldwide",
+      "logo": "/images/logos/concern.png"
+    },
+    {
+      "name": "Catholic Relief Services",
+      "logo": "/images/logos/crs.png"
+    },
+    {
+      "name": "CARE International",
+      "logo": "/images/logos/care.svg"
+    },
+    {
+      "name": "SolidaritÃ©s International",
+      "logo": "/images/logos/solidarites.svg"
+    },
+    {
+      "name": "VSO",
+      "logo": "/images/logos/vso.png"
+    },
+    {
+      "name": "Jhpiego",
+      "logo": "/images/logos/jhpiego.png"
+    },
+    {
+      "name": "Cherie Blair Foundation for Women",
+      "logo": "/images/logos/cherie-blair.svg"
+    },
+    {
+      "name": "Opportunity International",
+      "logo": "/images/logos/opportunity.png"
+    },
+    {
+      "name": "Taking Pictures, Changing Lives",
+      "logo": "/images/logos/tpcl.png"
+    },
+    {
+      "name": "The GroundTruth Project",
+      "logo": "/images/logos/groundtruth.png"
+    },
+    {
+      "name": "Majority World",
+      "logo": "/images/logos/majority-world.svg"
+    },
+    {
+      "name": "Arete",
+      "logo": "/images/logos/arete.png"
+    },
+    {
+      "name": "Random Good"
+    }
+  ]
+}

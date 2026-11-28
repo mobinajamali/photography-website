@@ -1,0 +1,32 @@
+{
+  "hero_title": "Everyone has a story to tell.",
+  "hero_text": "Mussa Uwitonze is a humanitarian and documentary photographer based in Kigali, Rwanda. Photographing people living in a quickly changing world, telling stories of diversity and real life for NGOs, charities and media.",
+  "hero_slides": [
+    {
+      "image": "/images/hero/rice-fields.jpg",
+      "alt": "Working the rice fields"
+    },
+    {
+      "image": "/images/hero/paddies.jpg",
+      "alt": "Life on the paddies"
+    },
+    {
+      "image": "/images/hero/women-farmers.jpg",
+      "alt": "Women farmers at work"
+    },
+    {
+      "image": "/images/hero/children.jpg",
+      "alt": "Children at play"
+    }
+  ],
+  "cta_title": "Let's tell your story together.",
+  "quotes": [
+    {
+      "quote": "Driven by a commitment to portray people with dignity and depth, Rwanda-based photographer and videographer Mussa Uwitonze focuses on the emotion held within everyday moments.",
+      "org": "Arete Stories",
+      "role": "On his assignment for the World Food Programme in Burundi",
+      "logo": "/images/logos/arete.png",
+      "source": "https://aretegazette.com/2026/02/02/through-a-lens-of-dignity-documenting-community-resilience-in-burundi/"
+    }
+  ]
+}

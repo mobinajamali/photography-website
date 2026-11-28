@@ -1,0 +1,137 @@
+# Replace YOUR-GITHUB-USERNAME with the GitHub account that owns the website repository.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/mussa-website
+  branch: main
+  commit_messages:
+    update: "Update {{collection}}"
+    uploadMedia: "Upload {{path}}"
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: work
+    label: Projects
+    description: Projects shown on the Work page. The first photo of each project is its cover.
+    files:
+      - name: projects
+        label: All projects
+        file: content/projects.json
+        format: json
+        fields:
+          - name: projects
+            label: Projects
+            label_singular: project
+            widget: list
+            collapsed: true
+            summary: "{{fields.title}}"
+            hint: Drag projects to change their order. Featured projects appear on the homepage in this order (up to 4), the first one shown large.
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: client, label: Organisation, widget: string, required: false }
+              - { name: location, label: Location, widget: string, required: false }
+              - { name: year, label: Year, widget: string, required: false }
+              - { name: featured, label: Show on homepage, widget: boolean, default: false, required: false }
+              - { name: text, label: Project text, widget: text, required: false, hint: Leave an empty line between paragraphs. }
+              - name: photos
+                label: Photos
+                label_singular: photo
+                widget: list
+                collapsed: true
+                summary: "{{fields.caption}}"
+                hint: Drag photos to reorder them. The first photo is the cover. Photos around 2000 pixels wide load fastest.
+                fields:
+                  - { name: image, label: Photo, widget: image, choose_url: false }
+                  - { name: caption, label: Caption, widget: text, required: false, hint: Shown under the photo and in the full-screen view. }
+              - { name: slug, label: Web address name, widget: string, required: false, hint: "Optional, e.g. world-food-programme. Leave empty to create it from the title. Changing it breaks old links to this project." }
+
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Homepage
+        file: content/home.json
+        format: json
+        fields:
+          - { name: hero_title, label: Headline, widget: string }
+          - { name: hero_text, label: Text under the headline, widget: text }
+          - name: hero_slides
+            label: Slideshow photos
+            label_singular: photo
+            widget: list
+            summary: "{{fields.alt}}"
+            fields:
+              - { name: image, label: Photo, widget: image, choose_url: false }
+              - { name: alt, label: Short description, widget: string, hint: Describes the photo for people using screen readers. }
+          - name: quotes
+            label: Quotes with logo
+            label_singular: quote
+            widget: list
+            summary: "{{fields.org}}"
+            hint: Only add words the organisation has written or approved.
+            fields:
+              - { name: quote, label: Quote, widget: text }
+              - { name: org, label: Organisation, widget: string }
+              - { name: name, label: Person's name, widget: string, required: false }
+              - { name: role, label: Role or context, widget: string, required: false }
+              - { name: logo, label: Logo, widget: image, required: false, choose_url: false }
+              - { name: source, label: Link to where it was published, widget: string, required: false }
+          - { name: cta_title, label: Bottom banner text, widget: string }
+
+      - name: about
+        label: About page
+        file: content/about.json
+        format: json
+        fields:
+          - { name: title, label: Headline, widget: string }
+          - { name: intro, label: Intro text, widget: text }
+          - { name: portrait, label: Portrait photo, widget: image, choose_url: false }
+          - { name: story, label: His story, widget: text }
+          - { name: quote, label: Quote, widget: text }
+          - { name: work, label: Work, widget: text }
+          - { name: teaching, label: Teaching, widget: text }
+
+      - name: contact
+        label: Contact details
+        file: content/contact.json
+        format: json
+        fields:
+          - { name: email, label: Email, widget: string }
+          - { name: phone, label: Phone, widget: string }
+          - { name: location, label: Based in, widget: string }
+          - { name: instagram, label: Instagram link, widget: string, required: false }
+          - { name: facebook, label: Facebook link, widget: string, required: false }
+          - { name: linkedin, label: LinkedIn link, widget: string, required: false }
+          - { name: whatsapp, label: WhatsApp link, widget: string, required: false, hint: "e.g. https://wa.me/250784760442" }
+
+      - name: testimonials
+        label: Testimonials page
+        file: content/testimonials.json
+        format: json
+        fields:
+          - name: testimonials
+            label: Testimonials
+            label_singular: testimonial
+            widget: list
+            summary: "{{fields.name}}, {{fields.org}}"
+            fields:
+              - { name: quote, label: Quote, widget: text }
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role, widget: string, required: false }
+              - { name: org, label: Organisation, widget: string, required: false }
+
+      - name: partners
+        label: Organisation logos
+        file: content/partners.json
+        format: json
+        fields:
+          - name: partners
+            label: Organisations
+            label_singular: organisation
+            widget: list
+            summary: "{{fields.name}}"
+            hint: Organisations without a logo are shown as text.
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: logo, label: Logo, widget: image, required: false, choose_url: false }
