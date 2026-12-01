@@ -1,7 +1,6 @@
-# Replace YOUR-GITHUB-USERNAME with the GitHub account that owns the website repository.
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/mussa-website
+  repo: mobinajamali/mussa-website
   branch: main
   commit_messages:
     update: "Update {{collection}}"
@@ -87,6 +86,7 @@ collections:
           - { name: title, label: Headline, widget: string }
           - { name: intro, label: Intro text, widget: text }
           - { name: portrait, label: Portrait photo, widget: image, choose_url: false }
+          - { name: young_portrait, label: Childhood photo, widget: image, required: false, choose_url: false }
           - { name: story, label: His story, widget: text }
           - { name: quote, label: Quote, widget: text }
           - { name: work, label: Work, widget: text }

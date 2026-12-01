@@ -26,9 +26,15 @@ const slugify = (s) =>
   String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 async function loadContent() {
-  const get = (path) => fetch(path, { cache: "no-cache" }).then((r) => r.json());
-  const [home, about, contact, testimonials, partners, projects] = await Promise.all(
-    ["home", "about", "contact", "testimonials", "partners", "projects"].map((f) => get(`/content/${f}.json`))
+  const get = (path) =>
+    fetch(path, { cache: "no-cache" }).then((r) => {
+      if (!r.ok) throw new Error(path);
+      return r.json();
+    });
+  const [home, about, contact, testimonials, partners, projects, films] = await Promise.all(
+    ["home", "about", "contact", "testimonials", "partners", "projects", "films"].map((f) =>
+      get(`/content/${f}.json`).catch(() => (f === "films" ? { films: [] } : Promise.reject()))
+    )
   );
   const c = contact;
   CONTENT = {
@@ -37,6 +43,7 @@ async function loadContent() {
     home_quotes: home.quotes,
     testimonials: testimonials.testimonials,
     partners: partners.partners,
+    films: films.films,
   };
   SITE = {
     name: "Mussa Uwitonze",
@@ -59,6 +66,22 @@ function fillEditable() {
   document.querySelectorAll("[data-edit]").forEach((el) => {
     const value = lookup(el.dataset.edit);
     if (value) el.textContent = value;
+  });
+  document.querySelectorAll('[data-edit="about.story"]').forEach((el) => {
+    const phrase = "Through the Eyes of Children";
+    const text = el.textContent;
+    const at = text.indexOf(phrase);
+    if (at === -1) return;
+    const link = document.createElement("a");
+    link.href = "https://www.camerakids.photos/musa-portfolio";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = phrase;
+    el.replaceChildren(
+      document.createTextNode(text.slice(0, at)),
+      link,
+      document.createTextNode(text.slice(at + phrase.length))
+    );
   });
   document.querySelectorAll("[data-edit-src]").forEach((el) => {
     const value = lookup(el.dataset.editSrc);
@@ -83,10 +106,10 @@ function socialLinks() {
 function renderHeader() {
   const page = currentPage();
   const links = NAV
-    .map(
-      (item) =>
-        `<li><a href="${item.href}"${item.href === page ? ' aria-current="page"' : ""}>${item.label}</a></li>`
-    )
+    .map((item) => {
+      const current = item.href === page || (item.href === "work.html" && page === "films.html");
+      return `<li><a href="${item.href}"${current ? ' aria-current="page"' : ""}>${item.label}</a></li>`;
+    })
     .join("");
 
   return `
@@ -384,17 +407,78 @@ function initPartners() {
   });
 }
 
+function filmMedia(film) {
+  const youtube = String(film.youtube || "").match(/^[A-Za-z0-9_-]{11}$/)?.[0];
+  if (youtube) {
+    return `<iframe src="https://www.youtube-nocookie.com/embed/${youtube}" title="${esc(film.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
+  }
+  return `<video controls preload="metadata" poster="${esc(film.poster)}"><source src="${esc(film.file)}" type="video/mp4"></video>`;
+}
+
+function initFilms() {
+  const list = document.querySelector("[data-films]");
+  if (!list) return;
+  list.innerHTML = (CONTENT.films || [])
+    .map(
+      (film) => `
+      <article class="film reveal">
+        ${filmMedia(film)}
+        <h2 class="film-title">${esc(film.title)}</h2>
+      </article>`
+    )
+    .join("");
+}
+
 function initContactForm() {
   const form = document.querySelector("[data-contact-form]");
   if (!form) return;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
+    const note = form.querySelector(".form-note");
+    const button = form.querySelector("button[type=submit]");
+    if (data._honey) {
+      form.reset();
+      note.textContent = "Your message has been sent.";
+      return;
+    }
+
     const subject = `${data.type || "Enquiry"} from ${data.name}${data.org ? ` (${data.org})` : ""}`;
-    const body = `${data.message}\n\n${data.name}\n${data.email}${data.org ? `\n${data.org}` : ""}`;
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    form.querySelector(".form-note").textContent = "Your email app should open with the message ready to send.";
+    button.disabled = true;
+    note.textContent = "Sending…";
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(SITE.email)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          Name: data.name,
+          Email: data.email,
+          Organisation: data.org || "",
+          Enquiry: data.type || "",
+          Message: data.message,
+          _subject: subject,
+          _replyto: data.email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (/activation/i.test(result.message || "")) {
+        note.textContent = `One step left: open the activation email sent to ${SITE.email} and click the link. Then send this message again.`;
+        return;
+      }
+      if (!response.ok || result.success === false || result.success === "false") {
+        throw new Error(result.message || "Send failed");
+      }
+      form.reset();
+      note.textContent = "Your message has been sent.";
+    } catch {
+      note.textContent = `The message could not be sent. Please email ${SITE.email} directly.`;
+    } finally {
+      button.disabled = false;
+    }
   });
 }
 
@@ -434,6 +518,7 @@ loadContent().then(() => {
   initHero();
   initProjects();
   initProjectPage();
+  initFilms();
   initTestimonials();
   initPartners();
   initContactForm();

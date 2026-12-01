@@ -6,7 +6,7 @@
       "client": "Concern Worldwide",
       "location": "Central African Republic",
       "year": "",
-      "featured": true,
+      "featured": false,
       "text": "With funding from the European Union, Concern Worldwide supports families facing food insecurity in the Central African Republic, from nutrition screening and treatment of malnutrition to maternal health care and training in sustainable farming.",
       "photos": [
         {
@@ -159,17 +159,29 @@
         {
           "image": "/images/projects/jhpiego/08.jpg",
           "caption": "Expectant mothers wait at the guardian shelter at St. Montfort hospital in Malawi on 2 September 2022.  Jhpiego is fundraising to repair cyclone-damaged health facilities and help the women and families impacted by the lack of proper health services."
+        },
+        {
+          "image": "/images/projects/jhpiego/09.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/jhpiego/10.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/jhpiego/11.jpg",
+          "caption": ""
         }
       ]
     },
     {
       "title": "Water for Life",
       "slug": "solidarites-international",
-      "client": "SolidaritÃ©s International",
+      "client": "Solidarités International",
       "location": "",
       "year": "",
       "featured": true,
-      "text": "Photographs made for SolidaritÃ©s International, documenting how communities collect and use water.",
+      "text": "Through the PARSEP project, Solidarités International is working alongside communities in the Central African Republic to improve access to safe drinking water and strengthen the resilience of vulnerable populations.\nFrom the development of water infrastructure to community engagement and hygiene promotion, these efforts aim to improve living conditions, protect health and support sustainable access to essential services.\nAt the centre of this work are the people and communities whose lives are being positively impacted.",
       "photos": [
         {
           "image": "/images/projects/solidarites-international/01.jpg",
@@ -206,6 +218,18 @@
         {
           "image": "/images/projects/solidarites-international/09.jpg",
           "caption": ""
+        },
+        {
+          "image": "/images/projects/solidarites-international/10.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/solidarites-international/11.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/solidarites-international/12.jpg",
+          "caption": ""
         }
       ]
     },
@@ -232,10 +256,6 @@
         },
         {
           "image": "/images/projects/world-food-programme/04.jpg",
-          "caption": ""
-        },
-        {
-          "image": "/images/projects/world-food-programme/05.jpg",
           "caption": ""
         },
         {
@@ -268,6 +288,22 @@
         },
         {
           "image": "/images/projects/world-food-programme/13.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/world-food-programme/14.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/world-food-programme/15.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/world-food-programme/16.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/world-food-programme/17.jpg",
           "caption": ""
         }
       ]
@@ -307,6 +343,34 @@
         },
         {
           "image": "/images/projects/catholic-relief-services/07.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/catholic-relief-services/08.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/catholic-relief-services/09.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/catholic-relief-services/10.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/catholic-relief-services/11.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/catholic-relief-services/12.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/catholic-relief-services/13.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/catholic-relief-services/14.jpg",
           "caption": ""
         }
       ]
@@ -364,14 +428,6 @@
           "caption": ""
         },
         {
-          "image": "/images/projects/reconciliation/02.jpg",
-          "caption": ""
-        },
-        {
-          "image": "/images/projects/reconciliation/03.jpg",
-          "caption": ""
-        },
-        {
           "image": "/images/projects/reconciliation/04.jpg",
           "caption": ""
         },
@@ -393,6 +449,50 @@
         },
         {
           "image": "/images/projects/reconciliation/09.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/reconciliation/10.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/reconciliation/11.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/reconciliation/12.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/reconciliation/13.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/reconciliation/14.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/reconciliation/15.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/reconciliation/16.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/reconciliation/17.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/reconciliation/18.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/reconciliation/19.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/reconciliation/20.jpg",
           "caption": ""
         }
       ]
@@ -566,7 +666,31 @@
           "caption": ""
         },
         {
-          "image": "/images/projects/deki/23.jpg",
+          "image": "/images/projects/deki/24.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/deki/25.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/deki/26.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/deki/27.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/deki/28.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/deki/29.jpg",
+          "caption": ""
+        },
+        {
+          "image": "/images/projects/deki/30.jpg",
           "caption": ""
         }
       ]
@@ -693,11 +817,11 @@
           "caption": ""
         },
         {
-          "image": "/images/projects/portraits/03.jpg",
+          "image": "/images/projects/portraits/04.jpg",
           "caption": ""
         },
         {
-          "image": "/images/projects/portraits/04.jpg",
+          "image": "/images/projects/portraits/05.jpg",
           "caption": ""
         }
       ]

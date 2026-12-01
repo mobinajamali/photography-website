@@ -3,20 +3,16 @@
   "hero_text": "Mussa Uwitonze is a humanitarian and documentary photographer based in Kigali, Rwanda. Photographing people living in a quickly changing world, telling stories of diversity and real life for NGOs, charities and media.",
   "hero_slides": [
     {
-      "image": "/images/hero/rice-fields.jpg",
-      "alt": "Working the rice fields"
+      "image": "/images/hero/children-playing.jpg",
+      "alt": "Children playing football in a village field"
     },
     {
-      "image": "/images/hero/paddies.jpg",
-      "alt": "Life on the paddies"
+      "image": "/images/hero/boy-fence.jpg",
+      "alt": "A boy holding the rail of a wire fence"
     },
     {
-      "image": "/images/hero/women-farmers.jpg",
-      "alt": "Women farmers at work"
-    },
-    {
-      "image": "/images/hero/children.jpg",
-      "alt": "Children at play"
+      "image": "/images/hero/lakeside.jpg",
+      "alt": "A woman gathering grass beside a lake"
     }
   ],
   "cta_title": "Let's tell your story together.",
