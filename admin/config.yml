@@ -13,6 +13,7 @@ collections:
   - name: work
     label: Projects
     description: Projects shown on the Work page. The first photo of each project is its cover.
+    editor: { preview: false }
     files:
       - name: projects
         label: All projects
@@ -45,8 +46,32 @@ collections:
                   - { name: caption, label: Caption, widget: text, required: false, hint: Shown under the photo and in the full-screen view. }
               - { name: slug, label: Web address name, widget: string, required: false, hint: "Optional, e.g. world-food-programme. Leave empty to create it from the title. Changing it breaks old links to this project." }
 
+  - name: films
+    label: Films
+    description: Films shown on the Videography page.
+    editor: { preview: false }
+    files:
+      - name: films
+        label: All films
+        file: content/films.json
+        format: json
+        fields:
+          - name: films
+            label: Films
+            label_singular: film
+            widget: list
+            collapsed: true
+            summary: "{{fields.title}}"
+            hint: Drag films to change their order.
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: link, label: YouTube or Vimeo link, widget: string, required: false, hint: "Upload the film to YouTube or Vimeo, then paste its link here, e.g. https://www.youtube.com/watch?v=66kGU71xJh4" }
+              - { name: file, label: Video file on the website, widget: string, required: false, hint: "Only for films already stored with the website, e.g. /videos/make-way.mp4. Leave empty when using a link." }
+              - { name: poster, label: Cover image for a video file, widget: image, required: false, choose_url: false, hint: Shown before a video file plays. Not needed for YouTube or Vimeo. }
+
   - name: pages
     label: Pages
+    editor: { preview: false }
     files:
       - name: home
         label: Homepage

@@ -407,18 +407,31 @@ function initPartners() {
   });
 }
 
+// Accepts a bare YouTube ID or any YouTube or Vimeo link.
+function filmEmbedUrl(film) {
+  const link = String(film.link || film.youtube || "").trim();
+  if (/^[A-Za-z0-9_-]{11}$/.test(link)) return `https://www.youtube-nocookie.com/embed/${link}`;
+  const yt = link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
+  const vimeo = link.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/);
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}${vimeo[2] ? `?h=${vimeo[2]}` : ""}`;
+  return "";
+}
+
 function filmMedia(film) {
-  const youtube = String(film.youtube || "").match(/^[A-Za-z0-9_-]{11}$/)?.[0];
-  if (youtube) {
-    return `<iframe src="https://www.youtube-nocookie.com/embed/${youtube}" title="${esc(film.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
+  const embed = filmEmbedUrl(film);
+  if (embed) {
+    return `<iframe src="${embed}" title="${esc(film.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
   }
-  return `<video controls preload="metadata" poster="${esc(film.poster)}"><source src="${esc(film.file)}" type="video/mp4"></video>`;
+  if (!film.file) return "";
+  return `<video controls preload="metadata"${film.poster ? ` poster="${esc(film.poster)}"` : ""}><source src="${esc(film.file)}" type="video/mp4"></video>`;
 }
 
 function initFilms() {
   const list = document.querySelector("[data-films]");
   if (!list) return;
   list.innerHTML = (CONTENT.films || [])
+    .filter((film) => filmMedia(film))
     .map(
       (film) => `
       <article class="film reveal">
