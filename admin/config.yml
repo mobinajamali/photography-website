@@ -46,7 +46,7 @@ collections:
               - { name: slug, label: Web address name, widget: string, required: false, hint: "Optional, e.g. world-food-programme. Leave empty to create it from the title. Changing it breaks old links to this project." }
 
   - name: pages
-    label: Pagesy
+    label: Pages
     files:
       - name: home
         label: Homepage
