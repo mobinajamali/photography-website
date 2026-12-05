@@ -7,7 +7,7 @@
       "location": "Central African Republic",
       "year": "",
       "featured": true,
-      "text": "With funding from the European Union, Concern Worldwide supports families facing food insecurity in the Central African Republic, from nutrition screening and treatment of malnutrition to maternal health care and training in sustainable farming.\nCHECKING IF EVERYTHING WORKS",
+      "text": "With funding from the European Union, Concern Worldwide supports families facing food insecurity in the Central African Republic, from nutrition screening and treatment of malnutrition to maternal health care and training in sustainable farming.",
       "photos": [
         {
           "image": "/images/projects/concern-worldwide/01.jpg",
@@ -116,10 +116,6 @@
         {
           "image": "/images/projects/concern-worldwide/27.jpg",
           "caption": "Gilbert Hidalgo, 52, with other famers . Gilbert is actively engaged in farming activities in Bossembele. Supported by Concern Worldwide, which is funded by the European Union, Gilbert is benefiting from training in sustainable farming practices, including the use of bio-pesticides. Concernâ€™s initiatives aim to improve food security, encourage healthier farming methods, and empower local communities to be self-sufficient. Gilbertâ€™s involvement in these programs helps improve agricultural productivity, ensuring that farmers like him can meet the nutritional needs of their families and sell surplus crops to support their livelihoods.\n\nBossembele, Central African Republic."
-        },
-        {
-          "image": "/images/uploads/screenshot-2026-12-04-at-12.19.01 am.png",
-          "caption": "TESTING"
         }
       ]
     },
@@ -231,7 +227,7 @@
       "client": "World Food Programme",
       "location": "",
       "year": "",
-      "featured": true,
+      "featured": false,
       "text": "Photographs made for the World Food Programme.",
       "photos": [
         {
