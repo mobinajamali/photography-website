@@ -5,8 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Edit website | Mussa Uwitonze Photography</title>
+  <script>window.CMS_MANUAL_INIT = true;</script>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    CMS.init({
+      config: {
+        backend: {
+          // Same site as /admin, so this works on *.pages.dev and a custom domain.
+          base_url: window.location.origin,
+          auth_endpoint: "/api/auth",
+        },
+      },
+    });
+  </script>
 </body>
 </html>

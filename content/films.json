@@ -1,14 +1,7 @@
 {
   "films": [
     {
-      "title": "The International Day of the Girl Child",
-      "file": "/videos/international-day-of-the-girl-child.mp4",
-      "poster": "/images/films/girl-child.jpg"
-    },
-    {
       "title": "Make WAY – Breaking Barriers, Building Futures",
-      "file": "",
-      "poster": "/images/films/make-way.jpg",
       "link": "https://www.youtube.com/watch?v=lOKvNqLZM9g"
     },
     {

@@ -65,9 +65,7 @@ collections:
             hint: Drag films to change their order.
             fields:
               - { name: title, label: Title, widget: string }
-              - { name: link, label: YouTube or Vimeo link, widget: string, required: false, hint: "Upload the film to YouTube or Vimeo, then paste its link here, e.g. https://www.youtube.com/watch?v=66kGU71xJh4" }
-              - { name: file, label: Video file on the website, widget: string, required: false, hint: "Only for films already stored with the website, e.g. /videos/make-way.mp4. Leave empty when using a link." }
-              - { name: poster, label: Cover image for a video file, widget: image, required: false, choose_url: false, hint: Shown before a video file plays. Not needed for YouTube or Vimeo. }
+              - { name: link, label: YouTube or Vimeo link, widget: string, hint: "Upload the film to YouTube or Vimeo, then paste its link here, e.g. https://www.youtube.com/watch?v=66kGU71xJh4" }
 
   - name: pages
     label: Pages
