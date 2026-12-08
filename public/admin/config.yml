@@ -6,7 +6,7 @@ backend:
     update: "Update {{collection}}"
     uploadMedia: "Upload {{path}}"
 
-media_folder: images/uploads
+media_folder: public/images/uploads
 public_folder: /images/uploads
 
 collections:
@@ -17,7 +17,7 @@ collections:
     files:
       - name: projects
         label: All projects
-        file: content/projects.json
+        file: public/content/projects.json
         format: json
         fields:
           - name: projects
@@ -53,7 +53,7 @@ collections:
     files:
       - name: films
         label: All films
-        file: content/films.json
+        file: public/content/films.json
         format: json
         fields:
           - name: films
@@ -73,7 +73,7 @@ collections:
     files:
       - name: home
         label: Homepage
-        file: content/home.json
+        file: public/content/home.json
         format: json
         fields:
           - { name: hero_title, label: Headline, widget: string }
@@ -103,7 +103,7 @@ collections:
 
       - name: about
         label: About page
-        file: content/about.json
+        file: public/content/about.json
         format: json
         fields:
           - { name: title, label: Headline, widget: string }
@@ -117,7 +117,7 @@ collections:
 
       - name: contact
         label: Contact details
-        file: content/contact.json
+        file: public/content/contact.json
         format: json
         fields:
           - { name: email, label: Email, widget: string }
@@ -130,7 +130,7 @@ collections:
 
       - name: testimonials
         label: Testimonials page
-        file: content/testimonials.json
+        file: public/content/testimonials.json
         format: json
         fields:
           - name: testimonials
@@ -146,7 +146,7 @@ collections:
 
       - name: partners
         label: Organisation logos
-        file: content/partners.json
+        file: public/content/partners.json
         format: json
         fields:
           - name: partners
